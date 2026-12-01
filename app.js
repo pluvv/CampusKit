@@ -1,7 +1,6 @@
 (() => {
   "use strict";
   const $ = (id) => document.getElementById(id);
-  const CHECKOUT_URL = ""; // Add the live product checkout URL after the seller account is configured.
   const MAX_COURSES = 12;
   let latestPlan = [];
 
