@@ -243,13 +243,5 @@
     try { localStorage.removeItem("campuskit-plan"); } catch (_) {}
   }
 
-  $("buyButton").addEventListener("click", (event) => {
-    if (CHECKOUT_URL) {
-      event.preventDefault();
-      window.location.assign(CHECKOUT_URL);
-      return;
-    }
-    event.preventDefault();
-    window.alert("Checkout is not connected yet. The store needs a verified seller account and a real checkout link before customers can pay. No payment will be taken from this page.");
-  });
+
 })();
