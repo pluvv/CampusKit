@@ -27,9 +27,10 @@ jobs:
           for asset in ("styles.css", "app.js"):
               assert asset in html, f"Missing reference to {asset}"
           for element_id in ("courseRows", "calcSgpa", "calcCgpa", "calcAttendance",
-                             "calcCountdown", "buildPlan", "downloadPlan", "buyButton"):
+                             "calcCountdown", "buildPlan", "downloadPlan"):
               assert f'id="{element_id}"' in html, f"Missing HTML element: {element_id}"
               assert f'("{element_id}")' in js or f'("{element_id}",' in js, f"Missing JS use: {element_id}"
-          assert "CHECKOUT_URL" in js, "Checkout configuration missing"
+          assert Path("sample.html").is_file(), "Missing product preview page"
+          assert Path("render.yaml").is_file(), "Missing Render deployment blueprint"
           print("CampusKit assets and expected UI hooks verified.")
           PY
