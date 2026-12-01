@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: campuskit
+    name: pluvv-campuskit-2026
     runtime: static
     repo: https://github.com/pluvv/CampusKit
     branch: main
