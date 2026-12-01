@@ -8,7 +8,7 @@ This file contains public product setup information only. Never commit PAN, bank
 - Product type: Digital download / PDF
 - Suggested launch price: INR 149 (one-time)
 - File to upload: `CampusKit-Exam-Reset-Kit.pdf`
-- Public preview: `https://pluvv-campuskit-2026.onrender.com/sample.html` (only after Render deployment succeeds and the generated hostname is confirmed)
+- Public preview: add the verified production URL after the Render deployment succeeds.
 - Listing image: use the CampusKit Exam Reset Kit cover image supplied separately.
 
 ## Storefront setup
