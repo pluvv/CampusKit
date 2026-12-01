@@ -1,0 +1,35 @@
+name: Validate CampusKit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check JavaScript syntax
+        run: node --check app.js
+      - name: Check required assets and UI hooks
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          html = Path("index.html").read_text(encoding="utf-8")
+          css = Path("styles.css").read_text(encoding="utf-8")
+          js = Path("app.js").read_text(encoding="utf-8")
+          for asset in ("styles.css", "app.js"):
+              assert asset in html, f"Missing reference to {asset}"
+          for element_id in ("courseRows", "calcSgpa", "calcCgpa", "calcAttendance",
+                             "calcCountdown", "buildPlan", "downloadPlan", "buyButton"):
+              assert f'id="{element_id}"' in html, f"Missing HTML element: {element_id}"
+              assert f'("{element_id}")' in js or f'("{element_id}",' in js, f"Missing JS use: {element_id}"
+          assert "CHECKOUT_URL" in js, "Checkout configuration missing"
+          print("CampusKit assets and expected UI hooks verified.")
+          PY
