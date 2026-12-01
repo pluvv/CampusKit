@@ -26,14 +26,13 @@ The Exam Reset Kit section currently advertises a planned ₹149 product. **Chec
 
 Open `index.html` in a browser. No build step, package install, database or API key is required.
 
-## Deploy with GitHub Pages
+## Deploy online (Render Blueprint)
 
-1. Open **Settings → Pages** in this repository.
-2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
-3. The workflow at `.github/workflows/pages.yml` runs on pushes to `main` and can also be started manually from **Actions**.
-4. After the deployment succeeds, GitHub shows the published URL in the workflow run summary and in Pages settings.
+A free static-site Blueprint is included in `render.yaml`. It publishes the repository root as a static site, with no build step or paid infrastructure.
 
-Expected URL for this repository: `https://pluvv.github.io/CampusKit/` (available only after Pages is enabled and the workflow succeeds).
+To activate it, connect the GitHub repository in a Render account, open **New → Blueprint**, select this repository and approve the `campuskit` static site. Render assigns an `onrender.com` URL and automatically redeploys on pushes to `main`. Static sites are free to deploy; usage counts against the workspace's included bandwidth and pipeline amounts. See [Render static-site docs](https://render.com/docs/static-sites) and [free plan details](https://render.com/docs/free).
+
+GitHub Pages is also configured as an optional alternative. It requires **Settings → Pages → Build and deployment → Source: GitHub Actions** before the workflow in `.github/workflows/pages.yml` can deploy. The connected GitHub integration cannot enable that repository setting directly.
 
 ## Connect a real product checkout
 
