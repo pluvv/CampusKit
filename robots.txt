@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# Add the canonical sitemap URL after the production host is assigned.
