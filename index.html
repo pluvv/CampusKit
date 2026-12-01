@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c1020">
+<meta name="description" content="Free student tools for Indian college: CGPA calculator, attendance calculator, exam countdown and a study planner. No login, no subscription.">
+<meta property="og:title" content="CampusKit — Take control of your semester">
+<meta property="og:description" content="Free CGPA, attendance and exam planning tools for Indian college students.">
+<title>CampusKit — Your semester, under control</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="CampusKit home"><span class="brand-mark">C</span> CampusKit</a>
+  <nav><a href="#tools">Free tools</a><a href="#kit">Exam kit</a><a href="#faq">FAQ</a></nav>
+  <a class="nav-cta" href="#tools">Use tools <span aria-hidden="true">↗</span></a>
+</header>
+<main>
+<section class="hero wrap">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="pulse"></span> THE STUDENT TOOLKIT BUILT FOR INDIA</div>
+    <h1>Your semester.<br><em>Back in control.</em></h1>
+    <p class="hero-lede">Stop juggling marks, attendance, deadlines and last-minute exam panic. CampusKit gives you the small tools that make the semester easier to manage.</p>
+    <div class="hero-actions"><a class="button primary" href="#tools">Explore the free tools <span>↓</span></a><a class="text-link" href="#kit">See the Exam Reset Kit <span>→</span></a></div>
+    <div class="trust-row"><span>✓ No account</span><span>✓ Works on mobile</span><span>✓ Your data stays on your device</span></div>
+  </div>
+  <div class="hero-art" aria-label="Preview of student dashboard">
+    <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+    <div class="dashboard-card">
+      <div class="dash-top"><span>YOUR SEMESTER</span><span class="live-dot">● LOCAL</span></div>
+      <div class="dash-heading">A little more<br>clarity, every day.</div>
+      <div class="dash-metrics"><div><small>CGPA</small><strong>8.24</strong><i>↗</i></div><div><small>ATTENDANCE</small><strong>82%</strong><i>ON TRACK</i></div></div>
+      <div class="dash-line"></div>
+      <div class="dash-task"><span class="check-mark">✓</span><span><b>Revise Data Structures</b><small>Today · 45 min</small></span><span class="task-tag">FOCUS</span></div>
+      <div class="dash-task"><span class="check-mark muted-check">○</span><span><b>Submit lab record</b><small>Tomorrow · 11:59 PM</small></span><span class="task-tag">DUE</span></div>
+      <div class="dash-footer"><span>ONE STEP AT A TIME</span><span>✳</span></div>
+    </div>
+    <div class="float-note note-top"><span>✳</span> Small steps add up</div><div class="float-note note-bottom">Built for college life <b>↗</b></div>
+  </div>
+</section>
+<section class="proof-strip"><div class="wrap proof-inner"><div><b>01</b><span>Practical tools</span></div><div><b>02</b><span>Fast answers</span></div><div><b>03</b><span>No sign-up wall</span></div><div><b>04</b><span>Free to use</span></div></div></section>
+<section class="section wrap" id="tools">
+  <div class="section-head"><div><div class="eyebrow">YOUR SEMESTER TOOLBOX</div><h2>Less guesswork.<br><em>More control.</em></h2></div><p>Pick a tool, enter your numbers and get a useful answer. Your calculations happen in your browser; CampusKit does not upload your academic data.</p></div>
+  <div class="tool-grid">
+    <article class="tool-card featured">
+      <div class="tool-top"><span class="tool-icon">Σ</span><span class="tool-number">TOOL 01 / ACADEMICS</span></div><h3>CGPA & SGPA calculator</h3><p>Calculate a credit-weighted semester GPA or estimate how your next semester could change your CGPA.</p>
+      <div class="inner-panel">
+        <div class="subhead">SEMESTER GPA</div><div id="courseRows">
+          <div class="course-row"><label>Course 1 credits<input class="credits" type="number" min="0.5" max="30" step=".5" value="4"></label><label>Grade points<input class="grade" type="number" min="0" max="10" step=".1" value="8"></label><button class="remove-row" type="button" aria-label="Remove course">×</button></div>
+          <div class="course-row"><label>Course 2 credits<input class="credits" type="number" min="0.5" max="30" step=".5" value="3"></label><label>Grade points<input class="grade" type="number" min="0" max="10" step=".1" value="7"></label><button class="remove-row" type="button" aria-label="Remove course">×</button></div>
+        </div>
+        <div class="inline-actions"><button class="button small-button ghost" id="addCourse" type="button">+ Add course</button><button class="button small-button primary" id="calcSgpa" type="button">Calculate SGPA</button></div>
+        <div class="result-line" id="sgpaResult" aria-live="polite">Your weighted SGPA will appear here.</div>
+        <details class="more-calc"><summary>Estimate your updated CGPA</summary><div class="two-fields"><label>Current CGPA<input id="currentCgpa" type="number" min="0" max="10" step=".01" placeholder="e.g. 7.80"></label><label>Credits completed<input id="completedCredits" type="number" min="0" step=".5" placeholder="e.g. 48"></label><label>Next semester SGPA<input id="nextSgpa" type="number" min="0" max="10" step=".01" placeholder="e.g. 8.50"></label><label>Next semester credits<input id="nextCredits" type="number" min=".5" step=".5" placeholder="e.g. 20"></label></div><button class="button small-button primary" id="calcCgpa" type="button">Estimate CGPA</button><div class="result-line" id="cgpaResult" aria-live="polite">Your estimate will appear here.</div></details>
+      </div>
+      <div class="tool-foot">Uses a weighted average: Σ(credits × grade points) ÷ Σ credits.</div>
+    </article>
+    <article class="tool-card">
+      <div class="tool-top"><span class="tool-icon">◎</span><span class="tool-number">TOOL 02 / ATTENDANCE</span></div><h3>Attendance calculator</h3><p>Know your current percentage, how many classes you can miss, or how many you must attend to reach your target.</p>
+      <div class="form-stack"><label>Classes attended<input id="attended" type="number" min="0" step="1" placeholder="e.g. 32"></label><label>Total classes held<input id="held" type="number" min="1" step="1" placeholder="e.g. 40"></label><label>Required attendance (%)<input id="targetAttendance" type="number" min="1" max="100" step="1" value="75"></label><button class="button primary full" id="calcAttendance" type="button">Calculate attendance</button><div class="result-line" id="attendanceResult" aria-live="polite">Your attendance breakdown will appear here.</div></div>
+      <div class="tool-foot">Check your university's official attendance policy; rounding and subject rules can differ.</div>
+    </article>
+    <article class="tool-card">
+      <div class="tool-top"><span class="tool-icon">◷</span><span class="tool-number">TOOL 03 / EXAM COUNTDOWN</span></div><h3>Exam countdown</h3><p>Choose an exam date. Turn the time left into a manageable number of study days.</p>
+      <div class="form-stack"><label>Exam or deadline name<input id="examName" type="text" placeholder="e.g. Mathematics end-term"></label><label>Exam date<input id="examDate" type="date"></label><button class="button primary full" id="calcCountdown" type="button">Start countdown</button><div class="countdown-box" id="countdownResult" aria-live="polite"><strong>—</strong><span>Choose a date to see your countdown.</span></div></div>
+      <div class="tool-foot">The date is processed locally in your browser.</div>
+    </article>
+    <article class="tool-card">
+      <div class="tool-top"><span class="tool-icon">↗</span><span class="tool-number">TOOL 04 / STUDY PLANNER</span></div><h3>Build today's study blocks</h3><p>Split your available study time across subjects. Tick each session as you finish.</p>
+      <div class="two-fields"><label>Available minutes<input id="studyMinutes" type="number" min="15" max="900" value="120"></label><label>Subjects to cover<input id="subjectCount" type="number" min="1" max="8" value="3"></label></div>
+      <div class="form-stack"><label>Subject names <span class="label-note">Separate with commas</span><input id="subjectNames" type="text" placeholder="e.g. Maths, DSA, DBMS"></label><button class="button primary full" id="buildPlan" type="button">Build my study plan</button><ul class="study-list" id="studyPlan"><li class="empty-list">Your study sessions will appear here.</li></ul><button class="button ghost full" id="downloadPlan" type="button">↓ Download today's plan</button></div>
+      <div class="tool-foot">A short break between blocks is included when time allows.</div>
+    </article>
+  </div>
+</section>
+<section class="kit-section" id="kit"><div class="wrap kit-wrap">
+  <div class="kit-copy"><div class="eyebrow">THE CAMPUSKIT EXAM RESET KIT</div><h2>When exams get close,<br><em>get organised.</em></h2><p>A structured printable system for students who have a lot to cover and don't know where to begin. Plan the week, track the syllabus, revise actively and learn from mock tests.</p><ul class="kit-points"><li><span>✓</span> 7-day exam reset planner</li><li><span>✓</span> Subject-wise syllabus tracker</li><li><span>✓</span> Active-recall and revision log</li><li><span>✓</span> Mock-test error analysis sheet</li><li><span>✓</span> Viva and practical checklist</li></ul><div class="kit-price"><strong>₹149</strong><span>one-time · planned launch price</span></div><a class="button primary" id="buyButton" href="#checkout">Get the Exam Reset Kit <span>→</span></a><div class="kit-footnote">Instant digital delivery will be enabled after checkout is connected.</div></div>
+  <div class="kit-preview"><div class="paper paper-back"></div><div class="paper paper-front"><div class="paper-brand">CAMPUSKIT <span>STUDENT EDITION</span></div><div class="paper-title">THE EXAM<br><em>RESET KIT.</em></div><div class="paper-rule"></div><div class="paper-sub">A practical planning system<br>for your next exam week.</div><div class="paper-lines"><i></i><i></i><i></i></div><div class="paper-bottom"><span>PLAN · REVISE · REVIEW</span><b>01—07</b></div></div><div class="preview-sticker">PRINTABLE<br><b>7-DAY SYSTEM</b></div></div>
+</div></section>
+<section class="section wrap" id="faq"><div class="section-head"><div><div class="eyebrow">GOOD TO KNOW</div><h2>Questions,<br><em>answered.</em></h2></div><p>CampusKit is an independent project designed to make everyday semester planning less stressful.</p></div><div class="faq-grid">
+  <details><summary>Is CampusKit free?</summary><p>The four tools on this page are free. The planned Exam Reset Kit is a separate downloadable product.</p></details>
+  <details><summary>Do I need to create an account?</summary><p>No account is required for the calculators or study planner.</p></details>
+  <details><summary>Does CampusKit store my marks or attendance?</summary><p>No. The tools run in your browser. Calculations are not sent to a server. The study plan can be downloaded as a text file.</p></details>
+  <details><summary>Is this affiliated with my university?</summary><p>No. CampusKit is an independent student project and is not affiliated with any university. Always follow your institution's official academic rules.</p></details>
+</div></section>
+<section class="newsletter-band"><div class="wrap newsletter-inner"><div><div class="eyebrow">A BETTER SEMESTER STARTS SMALL</div><h2>One clear next step.</h2><p>Pick a tool and make a little progress today.</p></div><a class="button light-button" href="#tools">Start with the free tools ↗</a></div></section>
+</main>
+<footer class="footer"><div class="wrap footer-inner"><a class="brand" href="#"><span class="brand-mark">C</span> CampusKit</a><span>Independent student-made tools · Not an official university service</span><a href="#faq">Privacy & FAQ</a><span>© <span id="year"></span> CampusKit</span></div></footer>
+<script src="app.js"></script>
+</body></html>
